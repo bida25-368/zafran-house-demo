@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zafran House – Indian Kitchen (Demo Website)</title>
+<meta name="description" content="Zafran House – Indian Kitchen. A demo restaurant website with an interactive menu, gallery, reservation enquiry and location section.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#5a1220;--burg2:#3d0b16;--gold:#e0a526;--gold-d:#8a5e00;--ivory:#faf3e3;--terra:#b8634a;--walnut:#2e1f17;--ink:#2e1f17;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--burg)}p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}section{padding:88px 0}
+.btn{display:inline-block;padding:14px 26px;border:2px solid var(--gold);background:var(--gold);color:var(--walnut);font:700 .85rem/1 'DM Sans',sans-serif;letter-spacing:.12em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#f0bb3f}.btn.ghost{background:transparent;color:var(--ivory)}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.dark{background:var(--burg);border-color:var(--burg);color:var(--ivory)}.btn.dark:hover{background:var(--burg2)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:var(--burg2);color:var(--ivory);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:700 1.6rem 'Cormorant Garamond',serif;letter-spacing:.14em;text-decoration:none;color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}nav a{text-decoration:none;font-size:.92rem;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--gold)}
+#burger{display:none;background:none;border:0;color:var(--ivory);font-size:1.7rem;cursor:pointer}
+@media(max-width:900px){#burger{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:68px;background:var(--burg2);flex-direction:column;padding:12px 22px 22px;gap:14px}nav ul.open{display:flex}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 75% 40%,#7d1a2d 0,var(--burg) 45%,var(--burg2) 100%);color:var(--ivory);padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font:700 clamp(3.2rem,10vw,6.6rem)/.95 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--gold);margin:0}
+.hero .sub{font:italic 600 1.7rem 'Cormorant Garamond',serif;margin:.3em 0 .6em}
+.hero .tag{font-size:1.15rem;color:#f3d9a0}.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;border:3px solid var(--gold);padding:10px;position:relative;max-width:380px;margin-left:auto;width:100%}
+.ph{width:100%;height:100%;border-radius:inherit;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:18px;color:#fff;font-size:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1,#b8634a),var(--c2,#5a1220))}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,220,140,.35),transparent 55%)}
+.ph span{position:relative;background:rgba(30,10,10,.6);padding:4px 10px;border-radius:3px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.arch{margin:0 auto;max-width:300px}}
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split .ph{aspect-ratio:4/5;border-radius:6px 6px 160px 6px}
+@media(max-width:800px){.split{grid-template-columns:1fr;gap:30px}}
+.note{font-size:.85rem;color:#6b5546;border-left:3px solid var(--terra);padding:4px 12px;max-width:62ch}
+/* menu */
+#menu{background:var(--burg);color:var(--ivory)}#menu h2{color:var(--gold)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;margin:24px 0;scrollbar-width:thin}
+.tabs button{flex:none;background:transparent;border:1.5px solid rgba(224,165,38,.6);color:var(--ivory);padding:10px 18px;border-radius:999px;font:500 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:background .2s}
+.tabs button:hover{background:rgba(224,165,38,.2)}.tabs button[aria-selected=true]{background:var(--gold);color:var(--walnut);border-color:var(--gold)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.item{background:var(--burg2);border:1px solid rgba(224,165,38,.3);border-radius:8px;overflow:hidden;display:flex;animation:in .35s}
+.item .ph{width:104px;height:auto;border-radius:0;flex:none;font-size:.65rem;align-items:center}
+.item div.b{padding:16px 18px;flex:1}.item h3{font-size:1.4rem;color:var(--gold);margin:0 0 4px}.item p{font-size:.92rem;color:#e9d7b8;margin:0 0 8px}
+.price{font-weight:700}.tbc{font-size:.75rem;color:#e9c98a;border:1px dashed #e9c98a;padding:1px 8px;border-radius:3px;margin-left:8px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.menunote{margin-top:26px;font-size:.9rem;color:#e9d7b8}
+/* signature */
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.sig .ph{aspect-ratio:3/4;border-radius:999px 999px 6px 6px}
+.sig figure{margin:0}.sig figure:nth-child(2){margin-top:46px}.sig h3{font-size:1.6rem;margin:16px 0 4px;color:var(--burg)}
+@media(max-width:800px){.sig{grid-template-columns:1fr;max-width:340px;margin-inline:auto}.sig figure:nth-child(2){margin-top:0}}
+/* gallery */
+#gallery{background:#f1e5c8}.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.gtabs button{background:transparent;border:1.5px solid var(--burg);color:var(--burg);padding:8px 16px;border-radius:999px;font:500 .9rem 'DM Sans',sans-serif;cursor:pointer}.gtabs button[aria-pressed=true]{background:var(--burg);color:var(--ivory)}
+.masonry{columns:3 220px;column-gap:14px}.tile{break-inside:avoid;margin:0 0 14px;display:block;width:100%;border:0;padding:0;cursor:zoom-in;border-radius:6px;overflow:hidden;transition:transform .25s}.tile:hover{transform:scale(1.015)}.tile .ph{border-radius:0}
+#lb{position:fixed;inset:0;background:rgba(20,6,10,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}#lb.open{display:flex}
+#lb .ph{width:min(90vw,780px);height:min(80vh,560px);border-radius:8px;font-size:1rem}#lb button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
+/* reservations/forms */
+#reserve{background:var(--walnut);color:var(--ivory)}#reserve h2{color:var(--gold)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .full{grid-column:1/-1}
+label{display:block;font-size:.88rem;margin-bottom:4px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #c9b48f;border-radius:4px;font:inherit;background:#fffaf0;color:var(--ink)}
+.out{padding:18px 20px;border-radius:6px;background:#fffaf0;color:var(--ink);border-left:5px solid var(--gold);margin-top:18px}.out[hidden]{display:none}.ph svg{position:absolute;inset:0;width:100%;height:100%}.ph::before{display:none}.ph span{display:none}.tile .ph span,#lb .ph span{display:block;z-index:2}.map{display:block}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.rgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+/* hours/location */
+table{border-collapse:collapse;width:100%;max-width:440px}td{padding:10px 8px;border-bottom:1px solid #d8c7a2}td+td{text-align:right}
+.ok{font-weight:700;color:var(--burg)}.unk{color:#7a5a3a;font-style:italic}
+.map{border:0;width:100%;height:360px;border-radius:6px;background:#e6d8b8}
+.info{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}@media(max-width:860px){.info{grid-template-columns:1fr}}
+#contact{background:#f1e5c8}
+footer{background:var(--burg2);color:#e9d7b8;padding:56px 0 30px;font-size:.95rem}footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer h3{color:var(--gold);font-size:1.3rem}footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}.copy{text-align:center;margin-top:36px;font-size:.82rem;opacity:.8}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header><div style="background:#e0a526;color:#2e1f17;text-align:center;font-size:.8rem;padding:4px 10px">Demo website · fictional restaurant · sample content</div><div class="wrap nav"><a class="logo" href="#home">ZAFRAN HOUSE</a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav aria-label="Main"><ul id="links">
+<li><a href="#home">Home</a></li><li><a href="#story">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reserve">Reservations</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div><h1>ZAFRAN HOUSE</h1><p class="sub">Indian Kitchen</p>
+<p class="tag">Experience the Rich Flavours of India in [Your City].</p>
+<p>Welcome to Zafran House. Come and discover Indian cuisine in the heart of [Your City], [Country].</p>
+<div class="btns"><a class="btn" href="#menu">EXPLORE OUR MENU</a><a class="btn ghost" href="#contact">CONTACT THE RESTAURANT</a></div></div>
+<div class="arch"><div class="ph" style="--c1:#d98a2b;--c2:#5a1220" role="img" aria-label="Placeholder for hero photograph"><span>Hero photo placeholder – replace with a Zafran House photograph</span></div></div>
+</div></section>
+
+<section id="story"><div class="wrap split">
+<div><h2>A Taste of India, Right Here in [Your City].</h2>
+<p>Zafran House is an Indian restaurant in [Your City], [Country]. It is a place to sit down to the flavours of Indian cooking, whether you know the cuisine well or are trying it for the first time.</p>
+<p>Come in, take a seat and explore the menu. Our team is happy to answer questions when you call or visit.</p>
+<p class="note">Demo site: sample content only. Replace with the restaurant’s own story.</p></div>
+<div class="ph" style="--c1:#8a3a2a;--c2:#2e1f17" role="img" aria-label="Placeholder for restaurant photograph"><span>Restaurant photo placeholder</span></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+<h2>Our Menu</h2><p>Browse by category. Tap a category to see its dishes.</p>
+<div class="tabs" role="tablist" id="tabs" aria-label="Menu categories"></div>
+<div class="items" id="items" role="tabpanel"></div>
+<p class="menunote">Sample dishes and prices for demonstration. To update, edit the <code>MENU</code> list in the page code: each dish takes a name, description, price in BWP, an optional photo and a dietary note.</p>
+</div></section>
+
+<section id="signature"><div class="wrap">
+<h2>Discover the Flavours of Zafran House.</h2><p>Our guests’ favourites, prepared fresh to order.</p>
+<div class="sig">
+<figure><div class="ph" style="--c1:#e0a526;--c2:#8a3a2a" role="img" aria-label="Featured dish placeholder"><span>Photo placeholder</span></div><h3>Saffron Butter Chicken</h3><p>Tender chicken in a creamy tomato and saffron sauce.</p></figure>
+<figure><div class="ph" style="--c1:#b8634a;--c2:#3d0b16" role="img" aria-label="Featured dish placeholder"><span>Photo placeholder</span></div><h3>Dum Biryani</h3><p>Fragrant basmati layered with spices and slow-cooked.</p></figure>
+<figure><div class="ph" style="--c1:#c98a3a;--c2:#2e1f17" role="img" aria-label="Featured dish placeholder"><span>Photo placeholder</span></div><h3>Garlic Naan & Dips</h3><p>Fresh from the tandoor with house chutneys.</p></figure>
+</div></div></section>
+
+<section id="gallery"><div class="wrap">
+<h2>Gallery</h2><p>Sample illustrations. Replace with real photographs of the restaurant.</p>
+<div class="gtabs" id="gtabs"></div><div class="masonry" id="masonry"></div>
+</div></section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo"><button aria-label="Close">×</button><div class="ph" id="lbph"><span></span></div></div>
+
+<section id="reserve"><div class="wrap rgrid">
+<div><h2>Dining and Reservations</h2><p>Send us your preferred date and time and we will get back to you. Submitting this form is an enquiry only. A table is not confirmed until the restaurant confirms it with you.</p>
+<p>Prefer to talk? Call <a href="tel:+2670000000">+267 000 0000</a>.</p></div>
+<div><form id="rf">
+<div class="full"><label for="rn">Full name</label><input id="rn" required autocomplete="name"></div>
+<div><label for="rp">Contact number</label><input id="rp" type="tel" required autocomplete="tel"></div>
+<div><label for="re">Email address</label><input id="re" type="email" autocomplete="email"></div>
+<div><label for="rd">Preferred date</label><input id="rd" type="date" required></div>
+<div><label for="rt">Preferred time</label><input id="rt" type="time" required></div>
+<div class="full"><label for="rg">Number of guests</label><select id="rg"></select></div>
+<div class="full"><label for="rs">Special requests</label><textarea id="rs" rows="3"></textarea></div>
+<div class="full"><button class="btn" type="submit">RESERVE A TABLE</button></div></form>
+<div class="out" id="rout" hidden role="status"></div></div>
+</div></section>
+
+<section id="location"><div class="wrap info">
+<div><h2>Find Us</h2>
+<h3>Zafran House – Indian Kitchen</h3>
+<p><strong>Location:</strong> [Your City], [Country]<br><strong>Telephone:</strong> <a href="tel:+2670000000">+267 000 0000</a></p>
+<p><a class="btn dark" target="_blank" rel="noopener" href="#location">GET DIRECTIONS</a></p>
+<h3 style="margin-top:34px">Opening hours</h3>
+<table id="hrs"></table>
+<p class="note" style="margin-top:12px">Sample hours are placeholders. Replace with the restaurant’s confirmed hours and ask guests to call ahead.</p></div>
+<div><svg class="map" viewBox="0 0 520 360" role="img" aria-label="Illustrated map with a location pin"><rect width="520" height="360" fill="#e8dcc0"/><path d="M0 100H520M0 240H520M140 0V360M380 0V360M0 330L520 40" stroke="#faf3e3" stroke-width="12" fill="none"/><rect x="170" y="130" width="90" height="80" fill="#d8c7a2"/><rect x="410" y="260" width="80" height="70" fill="#cfd9b0"/><path d="M260 190c-30-34-34-70 0-70s30 36 0 70z" fill="#5a1220"/><circle cx="260" cy="150" r="8" fill="#e0a526"/></svg>
+<p style="font-size:.85rem;margin-top:8px">Illustrated map. Connect a Google Maps embed with the restaurant’s real location.</p></div>
+</div></section>
+
+<section id="contact"><div class="wrap rgrid">
+<div><h2>Contact</h2><p><strong>Zafran House – Indian Kitchen</strong><br>[Your City], [Country]</p>
+<p>Telephone: <a href="tel:+2670000000">+267 000 0000</a><br>Email: [hello@yourrestaurant.example]<br>WhatsApp: [+267 000 0000]</p></div>
+<div><form id="cf">
+<div><label for="cn">Your name</label><input id="cn" required></div>
+<div><label for="cp">Phone or email</label><input id="cp" required></div>
+<div class="full"><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea></div>
+<div class="full"><button class="btn dark" type="submit">SEND ENQUIRY</button></div></form>
+<div class="out" id="cout" hidden role="status"></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><h3>ZAFRAN HOUSE</h3><p>An Indian restaurant in [Your City], [Country]. Come and discover the rich flavours of India.</p></div>
+<div><h3>Explore</h3><ul><li><a href="#story">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reserve">Reservations</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h3>Visit</h3><ul><li><a href="tel:+2670000000">+267 000 0000</a></li><li>[Your City], [Country]</li><li>Instagram · Facebook (sample)</li></ul></div>
+</div><p class="copy">© <span id="yr">2026</span> Zafran House – Indian Kitchen. All rights reserved.</p></footer>
+
+<script>
+const MENU={"Starters":0,"Vegetarian Dishes":0,"Chicken Dishes":0,"Lamb Dishes":0,"Seafood":0,"Rice and Biryani":0,"Breads":0,"Desserts":0,"Beverages":0};
+// Editable: replace the placeholder entries with real dishes. {name,desc,price:"BWP 00",photo:"data URI",diet:"verified note"}
+const S={"Starters":["Vegetable Samosa|BWP 45","Chicken Tikka|BWP 65"],"Vegetarian Dishes":["Palak Paneer|BWP 85","Chana Masala|BWP 75"],"Chicken Dishes":["Butter Chicken|BWP 105","Chicken Karahi|BWP 110"],"Lamb Dishes":["Lamb Rogan Josh|BWP 125","Lamb Korma|BWP 125"],"Seafood":["Prawn Masala|BWP 135","Fish Curry|BWP 115"],"Rice and Biryani":["Chicken Biryani|BWP 105","Vegetable Pulao|BWP 70"],"Breads":["Garlic Naan|BWP 28","Butter Roti|BWP 20"],"Desserts":["Gulab Jamun|BWP 45","Kulfi|BWP 50"],"Beverages":["Mango Lassi|BWP 38","Masala Chai|BWP 25"]};for(const k in MENU)MENU[k]=S[k].map(x=>{const[n,p]=x.split("|");return{name:n,desc:"A house favourite, freshly prepared. Sample description.",price:p,photo:null,diet:"Sample dish"}});
+const $=s=>document.querySelector(s),cats=Object.keys(MENU);
+const tabs=$("#tabs"),items=$("#items");
+function showCat(c){[...tabs.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.c===c));
+ items.innerHTML=MENU[c].map((d,i)=>`<article class="item"><div class="ph" style="--c1:${["#b8634a","#e0a526"][i%2]};--c2:#3d0b16"><span>Photo</span></div><div class="b"><h3>${d.name}</h3><p>${d.desc}</p><span class="price">${d.price}</span><span class="tbc">${d.diet||"Dietary info to be confirmed"}</span></div></article>`).join("")}
+cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;b.dataset.c=c;b.role="tab";b.onclick=()=>showCat(c);tabs.append(b)});showCat(cats[0]);
+// gallery
+const G=["Indian cuisine","Featured dishes","Restaurant interior","Dining atmosphere","Food preparation","Restaurant exterior"],pal=[["#e0a526","#8a3a2a"],["#b8634a","#3d0b16"],["#5a1220","#2e1f17"],["#c98a3a","#5a1220"],["#8a3a2a","#e0a526"],["#3d0b16","#b8634a"]];
+const tiles=[];G.forEach((g,i)=>[0,1].forEach(j=>tiles.push({g,h:[260,340,300,220][(i+j*2)%4],p:pal[(i+j)%6]})));
+const gt=$("#gtabs"),mas=$("#masonry");let gf="All";
+function drawG(){[...gt.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===gf));
+ mas.innerHTML="";tiles.filter(t=>gf==="All"||t.g===gf).forEach(t=>{const b=document.createElement("button");b.className="tile";b.setAttribute("aria-label","Enlarge: "+t.g+" placeholder");
+ b.innerHTML=`<div class="ph" style="height:${t.h}px;--c1:${t.p[0]};--c2:${t.p[1]}"><span>${t.g}</span></div>`;b.onclick=()=>openLb(t);mas.append(b)})}
+["All",...G].forEach(g=>{const b=document.createElement("button");b.textContent=g;b.onclick=()=>{gf=g;drawG()};gt.append(b)});drawG();
+const lb=$("#lb"),lp=$("#lbph");function openLb(t){lp.querySelector("svg")?.remove();delete lp.dataset.p;lp.style.setProperty("--c1",t.p[0]);lp.style.setProperty("--c2",t.p[1]);lp.firstElementChild.textContent=t.g+" – illustration";lb.classList.add("open");paint();lb.querySelector("button").focus()}
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==="BUTTON")lb.classList.remove("open")};addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+// hours
+$("#hrs").innerHTML=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d=>`<tr><td>${d}</td><td class="unk">[Hours]</td></tr>`).join("");
+// forms
+const g=$("#rg");for(let i=1;i<=12;i++)g.add(new Option(i+(i===1?" guest":" guests"),i));g.add(new Option("More than 12","12+"));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#rf").onsubmit=e=>{e.preventDefault();const o=$("#rout");o.hidden=false;o.innerHTML=`<strong>Enquiry received, ${esc($("#rn").value)}.</strong><br>Requested: ${esc($("#rd").value)} at ${esc($("#rt").value)} for ${esc(g.value)}. This is not a confirmed booking. The restaurant will confirm with you. For a faster answer, call <a href="tel:+2670000000">+267 000 0000</a>.<br><small>Setup note: this form has no email or booking service connected yet, so the owner must connect one before launch.</small>`;o.scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("#cf").onsubmit=e=>{e.preventDefault();const o=$("#cout");o.hidden=false;o.innerHTML=`<strong>Thank you, ${esc($("#cn").value)}.</strong> Your message is ready for the restaurant. You can also call <a href="tel:+2670000000">+267 000 0000</a>.<br><small>Setup note: connect an email or form service so messages reach the restaurant.</small>`};
+// nav
+const bg=$("#burger"),ul=$("#links");bg.onclick=()=>{const o=ul.classList.toggle("open");bg.setAttribute("aria-expanded",o)};ul.onclick=e=>{if(e.target.tagName==="A"){ul.classList.remove("open");bg.setAttribute("aria-expanded",false)}};
+let pn=0;const dk=(c)=>c;function art(i,a,b){const g='<circle cx="92" cy="112" r="4" fill="#4f7a3a"/><circle cx="112" cy="118" r="3.5" fill="#4f7a3a"/><circle cx="118" cy="96" r="3" fill="#4f7a3a"/>';let x=['<circle cx="100" cy="108" r="84" fill="#f6ead0"/><circle cx="100" cy="108" r="70" fill="none" stroke="#e0a526" stroke-width="2"/><circle cx="100" cy="108" r="46" fill="'+b+'"/><circle cx="100" cy="108" r="37" fill="'+a+'"/><path d="M78 104q22-18 44 0" fill="none" stroke="#faf3e3" stroke-width="4" stroke-linecap="round"/>'+g+'<path d="M150 150l22-6-8 22z" fill="#e8c78a"/>','<circle cx="100" cy="112" r="84" fill="#f6ead0"/><path d="M40 130q0-60 60-64 60 4 60 64z" fill="#f0d28a"/><path d="M40 130h120" stroke="'+b+'" stroke-width="3"/><circle cx="80" cy="100" r="3" fill="#d9731a"/><circle cx="110" cy="92" r="3" fill="#d9731a"/><circle cx="125" cy="112" r="3" fill="#d9731a"/><circle cx="95" cy="118" r="3" fill="#d9731a"/><circle cx="100" cy="82" r="9" fill="#7a4a12"/><circle cx="116" cy="100" r="7" fill="#7a4a12"/>'+g+'<path d="M150 154q12-20 28-4z" fill="#d9c83a"/>','<rect width="200" height="200" fill="#5a3a26"/><path d="M0 50H200M0 100H200M0 150H200" stroke="#4a2e1d" stroke-width="3"/><ellipse cx="82" cy="92" rx="62" ry="46" fill="#e8c78a" transform="rotate(-12 82 92)"/><ellipse cx="108" cy="124" rx="58" ry="40" fill="#f0d28a" transform="rotate(8 108 124)"/><circle cx="70" cy="86" r="5" fill="#8a5a2a"/><circle cx="100" cy="104" r="4" fill="#8a5a2a"/><circle cx="118" cy="132" r="5" fill="#8a5a2a"/><circle cx="160" cy="46" r="22" fill="#f6ead0"/><circle cx="160" cy="46" r="15" fill="'+a+'"/>','<circle cx="100" cy="104" r="88" fill="#c9962b"/><circle cx="100" cy="104" r="80" fill="#e8c06a"/><circle cx="100" cy="104" r="26" fill="#f6ead0"/><circle cx="100" cy="46" r="20" fill="'+a+'"/><circle cx="154" cy="82" r="20" fill="#d9a441"/><circle cx="134" cy="146" r="20" fill="#a33a3a"/><circle cx="66" cy="146" r="20" fill="#7a8f3a"/><circle cx="46" cy="82" r="20" fill="'+b+'"/>'][i];return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="'+(i==2?"#5a3a26":b)+'"/>'+x+'</svg>'}
+function paint(){document.querySelectorAll(".ph:not([data-p])").forEach(e=>{e.dataset.p=1;const c=getComputedStyle(e);e.insertAdjacentHTML("afterbegin",art(pn++%4,c.getPropertyValue("--c1").trim()||"#b8634a",c.getPropertyValue("--c2").trim()||"#5a1220"))})}
+new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
+$("#rd").min=new Date().toISOString().slice(0,10);$("#yr").textContent=new Date().getFullYear();
+</script>
+</body></html>
